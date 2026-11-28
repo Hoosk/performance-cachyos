@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# Desktop Keyring Authentication Module (libsecret / GNOME Keyring / KWallet + SUDO_ASKPASS)
+# Desktop keyring authentication (libsecret / GNOME Keyring / KWallet + SUDO_ASKPASS).
 
 KEYRING_APP="standby-optimizer"
 PRIV_AUTH_READY="${PRIV_AUTH_READY:-0}"
+ASKPASS_HELPER="${SCRIPT_DIR}/lib/core/askpass-keyring.sh"
 
 detect_keyring_backend() {
     if command -v secret-tool >/dev/null 2>&1; then
@@ -75,7 +76,7 @@ run_setup_keyring() {
     pw=""
 
     export SUDO_KEYRING_USER="${usr}"
-    export SUDO_ASKPASS="${SCRIPT_DIR}/lib/askpass-keyring.sh"
+    export SUDO_ASKPASS="${ASKPASS_HELPER}"
     PRIV_AUTH_READY=1
     log_ok "Sudo password securely stored in ${backend} keyring (application=${KEYRING_APP}, username=${usr})."
     log_ok "You can now run ./optimize-standby.sh without 'sudo'!"
@@ -108,7 +109,7 @@ ensure_priv_auth() {
     local usr
     usr="$(get_target_user)"
     export SUDO_KEYRING_USER="${usr}"
-    export SUDO_ASKPASS="${SCRIPT_DIR}/lib/askpass-keyring.sh"
+    export SUDO_ASKPASS="${ASKPASS_HELPER}"
 
     # 1. Check if sudo timestamp is already cached
     if sudo -n true 2>/dev/null; then

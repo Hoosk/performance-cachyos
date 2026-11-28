@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SUDO_ASKPASS helper that retrieves the user's sudo password from the desktop keyring
+# SUDO_ASKPASS helper that retrieves the user's sudo password from the desktop keyring.
 # Supports libsecret (secret-tool / GNOME Keyring / KeePassXC) and KDE KWallet.
 
 set -euo pipefail
